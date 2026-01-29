@@ -100,6 +100,17 @@ button:hover {
     margin-top: 10px;
 }
 
+td{
+    border: 1px solid black;
+    margin: 0;
+    padding: 5px;
+}
+th{
+    border: 1px solid black;
+    margin: 0;
+    padding: 5px;
+}
+
 </style>
 <body>
     <a href="/"><--- Back</a>
@@ -115,16 +126,32 @@ button:hover {
         <input type="text" name="description" id="" placeholder="Description...">
         <button>Create Group</button>
     </form>
-    <div style="border: 3px solid black">
+    <div>
         <h2>All Groups</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Group Name</th>
+                    <th>Group Description</th>
+                    <th>View Contacts</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
         @forelse($groups as $group)
-            <div style="border: 3px solid black; background:gray ">
-                <h3>{{$group['name']}} <a href="/view_contacts/{{$group->id}}">View Members of the Group</a> <a href="/edit_group/{{$group->id}}">Edit</a> <form action="/delete_group/{{$group->id}}" method="POST">@csrf<button>Delete</button></form></h3>
-                <h4>{{$group['description']}}</h4>
-            </div>
+            <tr>
+                <td>{{$group['name']}}</td>
+                <td>{{$group['description']}}</td>
+                <td><a href="/view_contacts/{{$group->id}}">View</a></td>
+                <td><a href="/edit_group/{{$group->id}}">Edit</a></td>
+                <td><form action="/delete_group/{{$group->id}}" method="POST">@csrf<button>Delete</button></form></td>
+            </tr>
         @empty 
         <h3>No Groups Exists</h3>
         @endforelse
+            </tbody>
+        </table>
     </div>
 </body>
 </html>

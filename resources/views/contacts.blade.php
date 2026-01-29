@@ -101,9 +101,20 @@ button:hover {
     margin-top: 10px;
 }
 
+
+td{
+    border: 1px solid black;
+    margin: 0;
+    padding: 5px;
+}
+th{
+    border: 1px solid black;
+    margin: 0;
+    padding: 5px;
+}
 </style>
 <body>
-    <div style="border: 3px solid black">
+    <div>
     @if($errors->any())
     <p style="color:red">{{ $errors->first() }} </p>
     @endif
@@ -122,13 +133,38 @@ button:hover {
         <input type="number" name="number" placeholder="number">
         <button>Create Contact</button>
     </form>
+    <div>
+        <h1>Search For Contact</h1>
+        <form action="/search" method="POST">
+            @csrf
+            <input type="text" name="search" id="" placeholder="search">
+            <button>Search</button>
+        </form>
     </div>
+    <h1>Contacts</h1>
+    <table>
+        <thead>
+            <tr>
+            <th>Contact Name</th>
+            <th>Contact Number</th>
+            <th>Contact Email</th>
+            <th>Edit</th>
+            <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
     @forelse($contacts as $contact)
-    <div style="border: 3px solid black">
-        <h3>{{$contact->full_name}} <a href="/edit_contact/{{$contact->id}}">Edit</a> <form action="/delete_contact/{{$contact->id}}" method="POST">@csrf <button>Delete</button></form> </h1>
-    </div>
+    <tr>
+        <td>{{$contact->full_name}}</td>
+        <td>{{$contact->number}}</td>
+        <td>{{$contact->email}}</td>
+        <td><a href="/edit_contact/{{$contact->id}}">Edit</a></td>
+        <td><form action="/delete_contact/{{$contact->id}}" method="POST">@csrf <button>Delete</button></form></td>
+    </tr>
     @empty
     <h3>No contacts avaible</h3>
     @endforelse
+    </tbody>
+    </table>
 </body>
 </html>

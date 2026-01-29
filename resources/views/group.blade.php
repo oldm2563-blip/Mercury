@@ -100,6 +100,16 @@ button:hover {
 .mt-10 {
     margin-top: 10px;
 }
+td{
+    border: 1px solid black;
+    margin: 0;
+    padding: 5px;
+}
+th{
+    border: 1px solid black;
+    margin: 0;
+    padding: 5px;
+}
 
 </style>
 <body>
@@ -108,12 +118,25 @@ button:hover {
     @endif
     <h1>{{$group->name}}</h1>
     <a href="/groups"><--- Back</a>
+    <table>
+        <thead>
+            <tr>
+            <th>Contact Name</th>
+            <th>Contact Number</th>
+            <th>Contact Email</th>
+            </tr>
+        </thead>
+        <tbody>
     @forelse($contacts as $contact)
-    <div style="border: 3px solid black">
-        <h3>{{$contact->full_name}}</h1>
-    </div>
+    <tr>
+        <td>{{$contact->full_name}}</td>
+        <td>{{$contact->number}}</td>
+        <td>{{$contact->email}}</td>
+    </tr>
     @empty
-    <h3>No contacts in this group</h3>
+    <h3>No contacts avaible</h3>
     @endforelse
+    </tbody>
+    </table>
 </body>
 </html>
