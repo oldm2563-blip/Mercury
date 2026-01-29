@@ -27,3 +27,5 @@ Route::get('/edit_group/{group}', [GroupController::class, 'edit_group_form']);
 Route::post('/edit_group/{group}', [GroupController::class, 'edit']);
 Route::post('/delete_group/{group}', [GroupController::class, 'delete']);
 Route::post('/delete_contact/{contact}', [ContactController::class, 'delete']);
+
+Route::post('/search', [ContactController::class, 'search']);

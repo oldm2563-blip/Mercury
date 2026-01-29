@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Group;
 use App\Models\Contact;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ContactController extends Controller
 {
@@ -57,5 +58,10 @@ class ContactController extends Controller
     public function delete(Contact $contact){
         $contact->delete();
         return redirect('/')->with('success', 'Contact was successfully Deleted');
+    }
+
+    public function search(Request $request){
+        $contacts = Contact::where('full_name', 'like', '%' . $request->search . '%')->get();
+        return view('filteredcontacts' , ['contacts' => $contacts]);
     }
 }
